@@ -1,0 +1,104 @@
+{
+  "input": "C:\\Users\\boyna\\OneDrive\\Documents\\GitHub\\NYU\\VP189_points.xlsx",
+  "reference_database": "C:\\Users\\boyna\\OneDrive\\Documents\\GitHub\\NYU\\Microgravity_Database_converted.xlsx",
+  "rows_converted": 145,
+  "rows_by_material": {
+    "Cotton T-shirt material (Beefy-T)": 51,
+    "SIBAL": 49,
+    "CFP40": 45
+  },
+  "ignition_label_counts": {
+    "Yes": 98,
+    "No": 40,
+    "unlabelled": 7
+  },
+  "unlabelled_rows": [
+    {
+      "source_row_number": 21,
+      "raw_value": null
+    },
+    {
+      "source_row_number": 28,
+      "raw_value": null
+    },
+    {
+      "source_row_number": 42,
+      "raw_value": null
+    },
+    {
+      "source_row_number": 51,
+      "raw_value": null
+    },
+    {
+      "source_row_number": 60,
+      "raw_value": null
+    },
+    {
+      "source_row_number": 102,
+      "raw_value": null
+    },
+    {
+      "source_row_number": 110,
+      "raw_value": "Not available"
+    }
+  ],
+  "repeated_condition_rows": 39,
+  "unit_conversions": {
+    "Oxygen Concentration": "percent -> mole fraction (x 0.01)",
+    "Pressure": "hPa (mbar) -> Pa (x 100)",
+    "Flow Velocity": "mm/s -> m/s (x 0.001); sign kept (+ coflow, - counterflow)",
+    "Dimensions": "mm -> m; written as 'L m x W m x H m'",
+    "half_thickness": "sample thickness / 2",
+    "characteristic_length_m": "sample length (first dimension)"
+  },
+  "derived_columns": {
+    "gas_M": "x*M_O2 + (1-x)*M_N2",
+    "gas_cp_mass": "(x*cp_O2 + (1-x)*cp_N2) / gas_M  (molar cp)",
+    "gas_k": "x*k_O2 + (1-x)*k_N2",
+    "gas_density_kg_m3": "P*gas_M / (R*T)",
+    "gas_alpha_m2_s": "gas_k / (gas_density*gas_cp_mass)",
+    "gas_nu_m2_s": "mu / gas_density, rounded to 2 significant figures",
+    "Reynolds": "|U| * characteristic_length / gas_nu",
+    "Peclet": "|U| * characteristic_length / gas_alpha",
+    "Prandtl": "gas_nu / gas_alpha",
+    "thermal_diffusion_time": "half_thickness^2 / fuel_alpha"
+  },
+  "gas_constants": {
+    "R_J_molK": 8.314,
+    "T_K": 293.0,
+    "M_O2_kg_mol": 0.032,
+    "M_N2_kg_mol": 0.028,
+    "cp_O2_J_molK": 29.4,
+    "cp_N2_J_molK": 29.1,
+    "k_O2_W_mK": 0.0263,
+    "k_N2_W_mK": 0.0259,
+    "mu_Pa_s": 1.85e-05
+  },
+  "assumptions": {
+    "diluent": "N2 for every row (confirmed by user)",
+    "gas_temperature_K": 293.0,
+    "CFP40": "Not in the database; treated as cellulose filter paper (Whatman grade 40, 0.21 mm) and given the database 'Whatman 44 filter paper' properties. (confirmed by user)",
+    "core_properties": "equal to fuel properties (homogeneous samples, as in the database)",
+    "citation": "VP189 parabolic flight campaign, DIAMONDS rig (new test data)",
+    "fsr_input_ignition": "Ignition set to 'Yes' on every row: the FSR champions were trained only on ignited rows (confirmed by user)",
+    "ignition_input": "Ignition column blanked; labels kept only in the ground-truth file",
+    "unlabelled_rows": "'Not available' and blank outcomes are predicted but not scored"
+  },
+  "formula_validation_against_original_database": {
+    "comparable_rows": 3690,
+    "row_filter": "diluent N2, implied gas temperature 293 K, nonzero flow, pressure 30-150 kPa (the VP189 range)",
+    "fraction_matching_within_rtol_1e-4": {
+      "gas_M": 1.0,
+      "gas_cp_mass": 1.0,
+      "gas_k": 1.0,
+      "gas_density_kg_m3": 1.0,
+      "gas_alpha_m2_s": 1.0,
+      "gas_nu_m2_s": 1.0,
+      "Prandtl": 1.0,
+      "Reynolds": 1.0,
+      "Peclet": 1.0,
+      "thermal_diffusion_time": 1.0
+    },
+    "note": "Residual mismatches come from oxygen fractions stored with extra decimals in the original database; none of these cases occur in VP189."
+  }
+}

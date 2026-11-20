@@ -1,0 +1,146 @@
+source_row_number,material,ignition_raw,ignition_observed,ignition_binary
+3,Cotton T-shirt material (Beefy-T),Yes,Yes,1.0
+4,Cotton T-shirt material (Beefy-T),Yes,Yes,1.0
+5,Cotton T-shirt material (Beefy-T),Yes,Yes,1.0
+6,Cotton T-shirt material (Beefy-T),Yes,Yes,1.0
+7,Cotton T-shirt material (Beefy-T),Yes,Yes,1.0
+8,Cotton T-shirt material (Beefy-T),Yes,Yes,1.0
+9,Cotton T-shirt material (Beefy-T),Yes,Yes,1.0
+10,Cotton T-shirt material (Beefy-T),Yes,Yes,1.0
+11,Cotton T-shirt material (Beefy-T),Yes,Yes,1.0
+12,Cotton T-shirt material (Beefy-T),Yes,Yes,1.0
+13,Cotton T-shirt material (Beefy-T),Yes,Yes,1.0
+14,Cotton T-shirt material (Beefy-T),No,No,0.0
+15,Cotton T-shirt material (Beefy-T),Yes,Yes,1.0
+16,Cotton T-shirt material (Beefy-T),Yes,Yes,1.0
+17,Cotton T-shirt material (Beefy-T),Yes,Yes,1.0
+18,Cotton T-shirt material (Beefy-T),Yes,Yes,1.0
+19,Cotton T-shirt material (Beefy-T),Yes,Yes,1.0
+20,Cotton T-shirt material (Beefy-T),Yes,Yes,1.0
+21,Cotton T-shirt material (Beefy-T),,,
+22,Cotton T-shirt material (Beefy-T),Yes,Yes,1.0
+23,Cotton T-shirt material (Beefy-T),Yes,Yes,1.0
+24,Cotton T-shirt material (Beefy-T),Yes,Yes,1.0
+25,Cotton T-shirt material (Beefy-T),Yes,Yes,1.0
+26,Cotton T-shirt material (Beefy-T),Yes,Yes,1.0
+27,Cotton T-shirt material (Beefy-T),Yes,Yes,1.0
+28,Cotton T-shirt material (Beefy-T),,,
+29,Cotton T-shirt material (Beefy-T),No,No,0.0
+30,Cotton T-shirt material (Beefy-T),No,No,0.0
+31,Cotton T-shirt material (Beefy-T),No,No,0.0
+32,Cotton T-shirt material (Beefy-T),No,No,0.0
+33,Cotton T-shirt material (Beefy-T),Yes,Yes,1.0
+34,Cotton T-shirt material (Beefy-T),Yes,Yes,1.0
+35,Cotton T-shirt material (Beefy-T),Yes,Yes,1.0
+36,Cotton T-shirt material (Beefy-T),Yes,Yes,1.0
+37,Cotton T-shirt material (Beefy-T),No,No,0.0
+38,Cotton T-shirt material (Beefy-T),No,No,0.0
+39,Cotton T-shirt material (Beefy-T),No,No,0.0
+40,Cotton T-shirt material (Beefy-T),No,No,0.0
+41,Cotton T-shirt material (Beefy-T),Yes,Yes,1.0
+42,Cotton T-shirt material (Beefy-T),,,
+43,Cotton T-shirt material (Beefy-T),No,No,0.0
+44,Cotton T-shirt material (Beefy-T),Yes,Yes,1.0
+45,Cotton T-shirt material (Beefy-T),Yes,Yes,1.0
+46,Cotton T-shirt material (Beefy-T),Yes,Yes,1.0
+47,Cotton T-shirt material (Beefy-T),Yes,Yes,1.0
+48,Cotton T-shirt material (Beefy-T),Yes,Yes,1.0
+49,Cotton T-shirt material (Beefy-T),Yes,Yes,1.0
+50,Cotton T-shirt material (Beefy-T),Yes,Yes,1.0
+51,Cotton T-shirt material (Beefy-T),,,
+52,Cotton T-shirt material (Beefy-T),Yes,Yes,1.0
+53,Cotton T-shirt material (Beefy-T),Yes,Yes,1.0
+54,CFP40,Yes,Yes,1.0
+55,CFP40,Yes,Yes,1.0
+56,CFP40,Yes,Yes,1.0
+57,CFP40,Yes,Yes,1.0
+58,CFP40,No,No,0.0
+59,CFP40,No,No,0.0
+60,CFP40,,,
+61,CFP40,Yes,Yes,1.0
+62,CFP40,Yes,Yes,1.0
+63,CFP40,Yes,Yes,1.0
+64,CFP40,Yes,Yes,1.0
+65,CFP40,Yes,Yes,1.0
+66,CFP40,Yes,Yes,1.0
+67,CFP40,No,No,0.0
+68,CFP40,No,No,0.0
+69,CFP40,No,No,0.0
+70,CFP40,Yes,Yes,1.0
+71,CFP40,Yes,Yes,1.0
+72,CFP40,Yes,Yes,1.0
+73,CFP40,No,No,0.0
+74,CFP40,No,No,0.0
+75,CFP40,Yes,Yes,1.0
+76,CFP40,No,No,0.0
+77,CFP40,No,No,0.0
+78,CFP40,Yes,Yes,1.0
+79,CFP40,Yes,Yes,1.0
+80,CFP40,Yes,Yes,1.0
+81,CFP40,Yes,Yes,1.0
+82,CFP40,Yes,Yes,1.0
+83,CFP40,Yes,Yes,1.0
+84,CFP40,Yes,Yes,1.0
+85,CFP40,Yes,Yes,1.0
+86,CFP40,Yes,Yes,1.0
+87,CFP40,Yes,Yes,1.0
+88,CFP40,Yes,Yes,1.0
+89,CFP40,No,No,0.0
+90,CFP40,No,No,0.0
+91,CFP40,Yes,Yes,1.0
+92,CFP40,Yes,Yes,1.0
+93,CFP40,No,No,0.0
+94,CFP40,Yes,Yes,1.0
+95,CFP40,Yes,Yes,1.0
+96,CFP40,No,No,0.0
+97,CFP40,No,No,0.0
+98,CFP40,No,No,0.0
+99,SIBAL,Yes,Yes,1.0
+100,SIBAL,Yes,Yes,1.0
+101,SIBAL,Yes,Yes,1.0
+102,SIBAL,,,
+103,SIBAL,Yes,Yes,1.0
+104,SIBAL,Yes,Yes,1.0
+105,SIBAL,No,No,0.0
+106,SIBAL,No,No,0.0
+107,SIBAL,No,No,0.0
+108,SIBAL,Yes,Yes,1.0
+109,SIBAL,Yes,Yes,1.0
+110,SIBAL,Not available,,
+111,SIBAL,Yes,Yes,1.0
+112,SIBAL,Yes,Yes,1.0
+113,SIBAL,Yes,Yes,1.0
+114,SIBAL,No,No,0.0
+115,SIBAL,No,No,0.0
+116,SIBAL,No,No,0.0
+117,SIBAL,Yes,Yes,1.0
+118,SIBAL,Yes,Yes,1.0
+119,SIBAL,Yes,Yes,1.0
+120,SIBAL,Yes,Yes,1.0
+121,SIBAL,Yes,Yes,1.0
+122,SIBAL,Yes,Yes,1.0
+123,SIBAL,No,No,0.0
+124,SIBAL,No,No,0.0
+125,SIBAL,No,No,0.0
+126,SIBAL,No,No,0.0
+127,SIBAL,Yes,Yes,1.0
+128,SIBAL,Yes,Yes,1.0
+129,SIBAL,Yes,Yes,1.0
+130,SIBAL,Yes,Yes,1.0
+131,SIBAL,Yes,Yes,1.0
+132,SIBAL,Yes,Yes,1.0
+133,SIBAL,Yes,Yes,1.0
+134,SIBAL,Yes,Yes,1.0
+135,SIBAL,Yes,Yes,1.0
+136,SIBAL,Yes,Yes,1.0
+137,SIBAL,Yes,Yes,1.0
+138,SIBAL,Yes,Yes,1.0
+139,SIBAL,No,No,0.0
+140,SIBAL,Yes,Yes,1.0
+141,SIBAL,Yes,Yes,1.0
+142,SIBAL,Yes,Yes,1.0
+143,SIBAL,Yes,Yes,1.0
+144,SIBAL,No,No,0.0
+145,SIBAL,No,No,0.0
+146,SIBAL,No,No,0.0
+147,SIBAL,No,No,0.0

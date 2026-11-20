@@ -1,0 +1,17 @@
+{
+  "models": {
+    "interpolation": {
+      "model_id": "rf_baseline",
+      "model_family": "random_forest",
+      "trees": 500
+    },
+    "extrapolation": {
+      "model_id": "rf_baseline",
+      "model_family": "random_forest",
+      "trees": 500
+    }
+  },
+  "units": "mm/s (converted from the model's m/s output)",
+  "uncertainty": "standard deviation of the per-tree predictions of the random forest",
+  "ignition_feature": "set to 'Yes' on every row (FSR conditional on ignition)"
+}
