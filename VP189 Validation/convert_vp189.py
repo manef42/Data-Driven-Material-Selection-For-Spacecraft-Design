@@ -1,10 +1,11 @@
 """Convert VP189_points.xlsx into the Microgravity_Database_converted.xlsx schema.
 
 Outputs (all under ``data/``):
-  VP189_converted.xlsx / .csv      full database-format copy, observed ignition kept
-  VP189_ignition_input.csv         ignition labels masked (input for the classifiers)
-  VP189_fsr_input.csv              Ignition = "Yes" on every row (input for the regressors)
+  VP189_converted.xlsx / .csv      full database-format copy, observed ignition and FSR kept
+  VP189_ignition_input.csv         ignition labels and FSR masked (input for the classifiers)
+  VP189_fsr_input.csv              Ignition = "Yes" on every row, FSR masked (input for the regressors)
   VP189_ignition_ground_truth.csv  held-out ignition labels used only for scoring
+  VP189_fsr_ground_truth.csv       held-out FSR measurements (mm/s) used only for scoring
   material_properties_used.csv     thermal properties retrieved from the original database
   conversion_report.json           unit conversions, assumptions, and formula validation
 """
@@ -20,7 +21,7 @@ import pandas as pd
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
-DEFAULT_INPUT = ROOT / "VP189_points.xlsx"
+DEFAULT_INPUT = ROOT / "VP189_points_Manef_avec_FSR.xlsx"
 DEFAULT_REFERENCE = ROOT / "Microgravity_Database_converted.xlsx"
 DEFAULT_OUTPUT = HERE / "data"
 
@@ -61,6 +62,8 @@ GAS = {
 
 PRESSURE_HPA_TO_PA = 100.0
 VELOCITY_MM_S_TO_M_S = 1e-3
+NUMERIC_VP189 = ("oxygen_percent", "pressure_hpa", "velocity_mm_s", "gravity",
+                 "ignition_power_w", "ignition_time_s", "fsr_mm_s")
 OXYGEN_PERCENT_TO_FRACTION = 1e-2
 
 # (banner, field) pairs of the original two-row header, in column order.
@@ -103,6 +106,7 @@ VP189_COLUMNS = {
     "Ignition power": "ignition_power_w",
     "Ignition time": "ignition_time_s",
     "Ignition (Yes/No)": "ignition",
+    "FSR": "fsr_mm_s",
 }
 
 _DIM = re.compile(r"([-+]?\d*\.?\d+(?:[eE][-+]?\d+)?)\s*(mm|cm|m)\b", re.I)
@@ -177,12 +181,9 @@ def read_vp189(path: Path) -> pd.DataFrame:
     data.columns = list(columns)
     data.insert(0, "vp189_excel_row", data.index + 1)
     data = data.dropna(how="all", subset=list(columns)).reset_index(drop=True)
-    for column in ("oxygen_percent", "pressure_hpa", "velocity_mm_s", "gravity",
-                   "ignition_power_w", "ignition_time_s"):
+    for column in NUMERIC_VP189:
         data[column] = pd.to_numeric(data[column], errors="raise").astype(float)
-    for column in data.columns.drop(["vp189_excel_row", "oxygen_percent", "pressure_hpa",
-                                     "velocity_mm_s", "gravity", "ignition_power_w",
-                                     "ignition_time_s"]):
+    for column in data.columns.drop(["vp189_excel_row", *NUMERIC_VP189]):
         data[column] = data[column].map(lambda v: re.sub(r"\s+", " ", str(v)).strip()
                                         if pd.notna(v) else np.nan)
     return data
@@ -270,6 +271,7 @@ def convert(vp: pd.DataFrame, properties: pd.DataFrame) -> pd.DataFrame:
     out["Ignition Power (W)"] = vp["ignition_power_w"]
     out["Ignition Time (s)"] = vp["ignition_time_s"]
     out["Ignition"] = vp["ignition"].map(normalize_ignition)
+    out["FSR (m/s)"] = (vp["fsr_mm_s"] * VELOCITY_MM_S_TO_M_S).round(8)
     return out
 
 
@@ -320,8 +322,10 @@ def main() -> None:
 
     write_xlsx(converted, args.output_dir / "VP189_converted.xlsx")
     write_csv(converted, args.output_dir / "VP189_converted.csv")
-    write_csv(converted.assign(Ignition=np.nan), args.output_dir / "VP189_ignition_input.csv")
-    write_csv(converted.assign(Ignition="Yes"), args.output_dir / "VP189_fsr_input.csv")
+    write_csv(converted.assign(**{"Ignition": np.nan, "FSR (m/s)": np.nan}),
+              args.output_dir / "VP189_ignition_input.csv")
+    write_csv(converted.assign(**{"Ignition": "Yes", "FSR (m/s)": np.nan}),
+              args.output_dir / "VP189_fsr_input.csv")
 
     truth = pd.DataFrame({
         "source_row_number": vp["vp189_excel_row"],
@@ -331,6 +335,14 @@ def main() -> None:
         "ignition_binary": converted["Ignition"].map({"Yes": 1, "No": 0}),
     })
     truth.to_csv(args.output_dir / "VP189_ignition_ground_truth.csv", index=False)
+    fsr_truth = pd.DataFrame({
+        "source_row_number": vp["vp189_excel_row"],
+        "material": vp["material"],
+        "ignition_observed": converted["Ignition"],
+        "fsr_observed_mm_s": vp["fsr_mm_s"],
+    })
+    fsr_truth.to_csv(args.output_dir / "VP189_fsr_ground_truth.csv", index=False)
+    measured = fsr_truth.dropna(subset=["fsr_observed_mm_s"])
     properties.to_csv(args.output_dir / "material_properties_used.csv", index=False)
 
     conditions = ["Material of sample", "Oxygen Concentration", "Pressure (Pa)",
@@ -349,6 +361,12 @@ def main() -> None:
                              "raw_value": None if pd.isna(r.ignition_raw) else r.ignition_raw}
                             for r in unlabelled.itertuples()],
         "repeated_condition_rows": int(converted.duplicated(subset=conditions).sum()),
+        "fsr_measured_rows": int(len(measured)),
+        "fsr_measured_rows_by_ignition": {k: int(v) for k, v in measured["ignition_observed"]
+                                          .fillna("unlabelled").value_counts().items()},
+        "fsr_negative_values": [{"source_row_number": int(r.source_row_number),
+                                 "fsr_mm_s": float(r.fsr_observed_mm_s)}
+                                for r in measured[measured["fsr_observed_mm_s"] < 0].itertuples()],
         "unit_conversions": {
             "Oxygen Concentration": "percent -> mole fraction (x 0.01)",
             "Pressure": "hPa (mbar) -> Pa (x 100)",
@@ -356,6 +374,7 @@ def main() -> None:
             "Dimensions": "mm -> m; written as 'L m x W m x H m'",
             "half_thickness": "sample thickness / 2",
             "characteristic_length_m": "sample length (first dimension)",
+            "FSR": "mm/s -> m/s (x 0.001)",
         },
         "derived_columns": {
             "gas_M": "x*M_O2 + (1-x)*M_N2",
@@ -379,6 +398,8 @@ def main() -> None:
             "fsr_input_ignition": "Ignition set to 'Yes' on every row: the FSR champions were "
                                   "trained only on ignited rows (confirmed by user)",
             "ignition_input": "Ignition column blanked; labels kept only in the ground-truth file",
+            "fsr_masking": "FSR blanked in both model inputs; measurements kept only in "
+                           "VP189_fsr_ground_truth.csv",
             "unlabelled_rows": "'Not available' and blank outcomes are predicted but not scored",
         },
         "formula_validation_against_original_database": validate_formulas(reference),

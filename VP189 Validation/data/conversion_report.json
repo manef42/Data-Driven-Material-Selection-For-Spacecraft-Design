@@ -1,5 +1,5 @@
 {
-  "input": "C:\\Users\\boyna\\OneDrive\\Documents\\GitHub\\NYU\\VP189_points.xlsx",
+  "input": "C:\\Users\\boyna\\OneDrive\\Documents\\GitHub\\NYU\\VP189_points_Manef_avec_FSR.xlsx",
   "reference_database": "C:\\Users\\boyna\\OneDrive\\Documents\\GitHub\\NYU\\Microgravity_Database_converted.xlsx",
   "rows_converted": 145,
   "rows_by_material": {
@@ -43,13 +43,24 @@
     }
   ],
   "repeated_condition_rows": 39,
+  "fsr_measured_rows": 86,
+  "fsr_measured_rows_by_ignition": {
+    "Yes": 86
+  },
+  "fsr_negative_values": [
+    {
+      "source_row_number": 35,
+      "fsr_mm_s": -2.94
+    }
+  ],
   "unit_conversions": {
     "Oxygen Concentration": "percent -> mole fraction (x 0.01)",
     "Pressure": "hPa (mbar) -> Pa (x 100)",
     "Flow Velocity": "mm/s -> m/s (x 0.001); sign kept (+ coflow, - counterflow)",
     "Dimensions": "mm -> m; written as 'L m x W m x H m'",
     "half_thickness": "sample thickness / 2",
-    "characteristic_length_m": "sample length (first dimension)"
+    "characteristic_length_m": "sample length (first dimension)",
+    "FSR": "mm/s -> m/s (x 0.001)"
   },
   "derived_columns": {
     "gas_M": "x*M_O2 + (1-x)*M_N2",
@@ -82,6 +93,7 @@
     "citation": "VP189 parabolic flight campaign, DIAMONDS rig (new test data)",
     "fsr_input_ignition": "Ignition set to 'Yes' on every row: the FSR champions were trained only on ignited rows (confirmed by user)",
     "ignition_input": "Ignition column blanked; labels kept only in the ground-truth file",
+    "fsr_masking": "FSR blanked in both model inputs; measurements kept only in VP189_fsr_ground_truth.csv",
     "unlabelled_rows": "'Not available' and blank outcomes are predicted but not scored"
   },
   "formula_validation_against_original_database": {

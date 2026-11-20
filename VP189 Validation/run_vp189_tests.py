@@ -3,7 +3,8 @@
 Run convert_vp189.py first. For each of the interpolation and extrapolation champions:
   * ignition: predict on the masked input, then compare with the held-out labels;
   * FSR: predict on every row (Ignition = "Yes") and report mean +- std across the
-    random-forest trees. VP189 FSR values are hidden, so no FSR metrics are computed.
+    random-forest trees, then score the rows that have a measured FSR. RMSE and MAE carry
+    a bootstrap standard deviation over rows.
 
 Outputs go to results/ (CSV, JSON, PNG, and a combined VP189_results.xlsx).
 """
@@ -38,6 +39,7 @@ import fsr_common  # noqa: E402
 DATA = HERE / "data"
 CHAMPIONS = ("interpolation", "extrapolation")
 PRIMARY_THRESHOLD = "mcc"
+BOOTSTRAP_RESAMPLES = 2000
 
 
 def condition_table() -> pd.DataFrame:
@@ -281,6 +283,98 @@ def plot_fsr(table: pd.DataFrame, out: Path) -> None:
     plt.close(fig)
 
 
+def fsr_metrics(observed: np.ndarray, mean: np.ndarray, std: np.ndarray,
+                resamples: np.ndarray) -> dict[str, float]:
+    error = mean - observed
+    boot_rmse = np.sqrt((error[resamples] ** 2).mean(axis=1))
+    boot_mae = np.abs(error[resamples]).mean(axis=1)
+    total = float(((observed - observed.mean()) ** 2).sum())
+    return {
+        "n": int(len(observed)),
+        "RMSE_mm_s": float(np.sqrt(np.mean(error ** 2))),
+        "RMSE_std_mm_s": float(boot_rmse.std(ddof=1)),
+        "MAE_mm_s": float(np.mean(np.abs(error))),
+        "MAE_std_mm_s": float(boot_mae.std(ddof=1)),
+        "MBE_mm_s": float(np.mean(error)),
+        "R2": 1 - float((error ** 2).sum()) / total if total > 0 else float("nan"),
+        "within_1_tree_std": float(np.mean(np.abs(error) <= std)),
+        "observed_mean_mm_s": float(observed.mean()),
+        "predicted_mean_mm_s": float(mean.mean()),
+        "mean_tree_std_mm_s": float(std.mean()),
+    }
+
+
+def score_fsr(table: pd.DataFrame, out: Path) -> tuple[pd.DataFrame, pd.DataFrame]:
+    truth = pd.read_csv(DATA / "VP189_fsr_ground_truth.csv")
+    scored = table.merge(truth[["source_row_number", "fsr_observed_mm_s"]],
+                         on="source_row_number", how="left", validate="one_to_one")
+    measured = scored.dropna(subset=["fsr_observed_mm_s"]).reset_index(drop=True)
+    observed = measured["fsr_observed_mm_s"].to_numpy()
+    subsets = {("all", "all measured rows"): np.ones(len(measured), bool),
+               ("all", "excluding negative measurement"): observed >= 0}
+    for column in ("material", "gravity_g", "flow_velocity_mm_s"):
+        for value in sorted(measured[column].unique()):
+            subsets[(column, str(value))] = (measured[column] == value).to_numpy()
+
+    cv = {}
+    for champion in CHAMPIONS:
+        card = json.loads((FSR_DIR / "artifacts" / f"{champion}_champion" /
+                           "model_card.json").read_text(encoding="utf-8"))
+        selected = card["evaluation_summary"]["selected_champion"]
+        cv[champion] = {"protocol": selected["protocol"],
+                        "RMSE_mm_s": selected["RMSE_mean"] * 1000,
+                        "RMSE_std_mm_s": selected["RMSE_std"] * 1000,
+                        "R2": selected["R2_mean"], "R2_std": selected["R2_std"]}
+
+    rng = np.random.default_rng(fsr_common.RANDOM_STATE)
+    rows = []
+    for (group_by, group), mask in subsets.items():
+        resamples = rng.integers(0, int(mask.sum()), size=(BOOTSTRAP_RESAMPLES, int(mask.sum())))
+        for champion in CHAMPIONS:
+            metrics = fsr_metrics(observed[mask],
+                                  measured.loc[mask, f"fsr_{champion}_mean_mm_s"].to_numpy(),
+                                  measured.loc[mask, f"fsr_{champion}_std_mm_s"].to_numpy(),
+                                  resamples)
+            rows.append({"group_by": group_by, "group": group, "champion": champion, **metrics})
+    summary = pd.DataFrame(rows)
+    summary.to_csv(out / "fsr_metrics_summary.csv", index=False)
+    measured.to_csv(out / "fsr_predictions_vs_observed.csv", index=False)
+    (out / "fsr_metrics.json").write_text(json.dumps({
+        "rows_scored": int(len(measured)),
+        "std_definition": f"standard deviation of the metric over {BOOTSTRAP_RESAMPLES} "
+                          "bootstrap resamples of the scored rows (same resamples for both "
+                          "champions)",
+        "within_1_tree_std": "fraction of rows with |prediction - observed| <= tree std",
+        "cross_validation_reference": cv,
+        "metrics": rows,
+    }, indent=2), encoding="utf-8")
+    plot_fsr_parity(measured, summary, out)
+    return summary, measured
+
+
+def plot_fsr_parity(measured: pd.DataFrame, summary: pd.DataFrame, out: Path) -> None:
+    overall = summary[(summary["group_by"] == "all") & (summary["group"] == "all measured rows")]
+    limit = max([measured["fsr_observed_mm_s"].max()] +
+                [(measured[f"fsr_{c}_mean_mm_s"] + measured[f"fsr_{c}_std_mm_s"]).max()
+                 for c in CHAMPIONS]) * 1.05
+    fig, axes = plt.subplots(1, 2, figsize=(13, 5.8), sharey=True)
+    for axis, champion in zip(axes, CHAMPIONS):
+        for material, rows in measured.groupby("material"):
+            axis.errorbar(rows["fsr_observed_mm_s"], rows[f"fsr_{champion}_mean_mm_s"],
+                          yerr=rows[f"fsr_{champion}_std_mm_s"], fmt="o", ms=4, capsize=2,
+                          alpha=.8, label=material)
+        axis.plot([-5, limit], [-5, limit], "k--", lw=.8)
+        rmse = overall.loc[overall["champion"] == champion].iloc[0]
+        axis.set(xlim=(-4, limit), ylim=(-4, limit), xlabel="Observed FSR (mm/s)",
+                 title=f"{champion}: RMSE = {rmse['RMSE_mm_s']:.2f} +- "
+                       f"{rmse['RMSE_std_mm_s']:.2f} mm/s")
+    axes[0].set_ylabel("Predicted FSR (mm/s), mean +- tree std")
+    axes[0].legend(loc="upper left")
+    fig.tight_layout()
+    fig.savefig(out / "fsr_parity.png", dpi=150)
+    plt.close(fig)
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__,
                                      formatter_class=argparse.RawDescriptionHelpFormatter)
@@ -290,6 +384,7 @@ def main() -> None:
     conditions = condition_table()
     ignition = run_ignition(conditions, args.output_dir / "ignition")
     fsr = run_fsr(conditions, ignition, args.output_dir / "fsr")
+    fsr_summary, fsr_scored = score_fsr(fsr, args.output_dir / "fsr")
     summary = pd.read_csv(args.output_dir / "ignition" / "ignition_metrics_summary.csv")
     with pd.ExcelWriter(args.output_dir / "VP189_results.xlsx") as writer:
         summary.to_excel(writer, sheet_name="ignition_metrics", index=False)
@@ -297,10 +392,15 @@ def main() -> None:
             writer, sheet_name="ignition_by_group", index=False)
         ignition.to_excel(writer, sheet_name="ignition_predictions", index=False)
         fsr.to_excel(writer, sheet_name="fsr_predictions", index=False)
+        fsr_summary.to_excel(writer, sheet_name="fsr_metrics", index=False)
+        fsr_scored.to_excel(writer, sheet_name="fsr_vs_observed", index=False)
     headline = summary[summary["threshold_name"] == PRIMARY_THRESHOLD][
         ["champion", "model_id", "roc_auc", "accuracy", "balanced_accuracy", "mcc", "f1",
          "tp", "fp", "tn", "fn"]]
     print(headline.to_string(index=False))
+    print(fsr_summary[fsr_summary["group_by"] == "all"][
+        ["group", "champion", "n", "RMSE_mm_s", "RMSE_std_mm_s", "MAE_mm_s", "MBE_mm_s", "R2",
+         "within_1_tree_std"]].to_string(index=False))
     print(f"Results written to {args.output_dir.resolve()}")
 
 

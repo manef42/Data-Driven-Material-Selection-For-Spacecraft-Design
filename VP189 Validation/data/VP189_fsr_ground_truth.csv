@@ -1,0 +1,146 @@
+source_row_number,material,ignition_observed,fsr_observed_mm_s
+3,Cotton T-shirt material (Beefy-T),Yes,3.89
+4,Cotton T-shirt material (Beefy-T),Yes,3.57
+5,Cotton T-shirt material (Beefy-T),Yes,3.11
+6,Cotton T-shirt material (Beefy-T),Yes,2.32
+7,Cotton T-shirt material (Beefy-T),Yes,2.17
+8,Cotton T-shirt material (Beefy-T),Yes,2.24
+9,Cotton T-shirt material (Beefy-T),Yes,8.86
+10,Cotton T-shirt material (Beefy-T),Yes,8.46
+11,Cotton T-shirt material (Beefy-T),Yes,6.22
+12,Cotton T-shirt material (Beefy-T),Yes,8.78
+13,Cotton T-shirt material (Beefy-T),Yes,5.3
+14,Cotton T-shirt material (Beefy-T),No,
+15,Cotton T-shirt material (Beefy-T),Yes,4.27
+16,Cotton T-shirt material (Beefy-T),Yes,5.11
+17,Cotton T-shirt material (Beefy-T),Yes,4.8
+18,Cotton T-shirt material (Beefy-T),Yes,3.69
+19,Cotton T-shirt material (Beefy-T),Yes,2.68
+20,Cotton T-shirt material (Beefy-T),Yes,1.58
+21,Cotton T-shirt material (Beefy-T),,
+22,Cotton T-shirt material (Beefy-T),Yes,16.89
+23,Cotton T-shirt material (Beefy-T),Yes,11.65
+24,Cotton T-shirt material (Beefy-T),Yes,9.5
+25,Cotton T-shirt material (Beefy-T),Yes,11.14
+26,Cotton T-shirt material (Beefy-T),Yes,7.46
+27,Cotton T-shirt material (Beefy-T),Yes,
+28,Cotton T-shirt material (Beefy-T),,
+29,Cotton T-shirt material (Beefy-T),No,
+30,Cotton T-shirt material (Beefy-T),No,
+31,Cotton T-shirt material (Beefy-T),No,
+32,Cotton T-shirt material (Beefy-T),No,
+33,Cotton T-shirt material (Beefy-T),Yes,2.01
+34,Cotton T-shirt material (Beefy-T),Yes,1.43
+35,Cotton T-shirt material (Beefy-T),Yes,-2.94
+36,Cotton T-shirt material (Beefy-T),Yes,7.46
+37,Cotton T-shirt material (Beefy-T),No,
+38,Cotton T-shirt material (Beefy-T),No,
+39,Cotton T-shirt material (Beefy-T),No,
+40,Cotton T-shirt material (Beefy-T),No,
+41,Cotton T-shirt material (Beefy-T),Yes,0.93
+42,Cotton T-shirt material (Beefy-T),,
+43,Cotton T-shirt material (Beefy-T),No,
+44,Cotton T-shirt material (Beefy-T),Yes,0.89
+45,Cotton T-shirt material (Beefy-T),Yes,0.79
+46,Cotton T-shirt material (Beefy-T),Yes,
+47,Cotton T-shirt material (Beefy-T),Yes,0.7
+48,Cotton T-shirt material (Beefy-T),Yes,0.99
+49,Cotton T-shirt material (Beefy-T),Yes,0.92
+50,Cotton T-shirt material (Beefy-T),Yes,0.8
+51,Cotton T-shirt material (Beefy-T),,
+52,Cotton T-shirt material (Beefy-T),Yes,
+53,Cotton T-shirt material (Beefy-T),Yes,0.81
+54,CFP40,Yes,2.03
+55,CFP40,Yes,1.67
+56,CFP40,Yes,1.4
+57,CFP40,Yes,1.47
+58,CFP40,No,
+59,CFP40,No,
+60,CFP40,,
+61,CFP40,Yes,1.76
+62,CFP40,Yes,7.03
+63,CFP40,Yes,
+64,CFP40,Yes,1.57
+65,CFP40,Yes,1.31
+66,CFP40,Yes,
+67,CFP40,No,
+68,CFP40,No,
+69,CFP40,No,
+70,CFP40,Yes,3.9
+71,CFP40,Yes,
+72,CFP40,Yes,2.03
+73,CFP40,No,
+74,CFP40,No,
+75,CFP40,Yes,1.76
+76,CFP40,No,
+77,CFP40,No,
+78,CFP40,Yes,2.28
+79,CFP40,Yes,2.19
+80,CFP40,Yes,2.08
+81,CFP40,Yes,1.8
+82,CFP40,Yes,1.7
+83,CFP40,Yes,
+84,CFP40,Yes,2.23
+85,CFP40,Yes,
+86,CFP40,Yes,1.72
+87,CFP40,Yes,
+88,CFP40,Yes,1.62
+89,CFP40,No,
+90,CFP40,No,
+91,CFP40,Yes,1.75
+92,CFP40,Yes,1.12
+93,CFP40,No,
+94,CFP40,Yes,1.46
+95,CFP40,Yes,1.48
+96,CFP40,No,
+97,CFP40,No,
+98,CFP40,No,
+99,SIBAL,Yes,6.95
+100,SIBAL,Yes,5.98
+101,SIBAL,Yes,4.71
+102,SIBAL,,
+103,SIBAL,Yes,16.69
+104,SIBAL,Yes,12.42
+105,SIBAL,No,
+106,SIBAL,No,
+107,SIBAL,No,
+108,SIBAL,Yes,7.64
+109,SIBAL,Yes,5.52
+110,SIBAL,,
+111,SIBAL,Yes,5.06
+112,SIBAL,Yes,13.35
+113,SIBAL,Yes,
+114,SIBAL,No,
+115,SIBAL,No,
+116,SIBAL,No,
+117,SIBAL,Yes,7.02
+118,SIBAL,Yes,6.79
+119,SIBAL,Yes,4.74
+120,SIBAL,Yes,
+121,SIBAL,Yes,16.57
+122,SIBAL,Yes,8.82
+123,SIBAL,No,
+124,SIBAL,No,
+125,SIBAL,No,
+126,SIBAL,No,
+127,SIBAL,Yes,9.22
+128,SIBAL,Yes,8.57
+129,SIBAL,Yes,8.33
+130,SIBAL,Yes,7.76
+131,SIBAL,Yes,8.51
+132,SIBAL,Yes,8.31
+133,SIBAL,Yes,6.44
+134,SIBAL,Yes,6.65
+135,SIBAL,Yes,4.56
+136,SIBAL,Yes,4.79
+137,SIBAL,Yes,3.53
+138,SIBAL,Yes,2.67
+139,SIBAL,No,
+140,SIBAL,Yes,19.43
+141,SIBAL,Yes,20.33
+142,SIBAL,Yes,14.36
+143,SIBAL,Yes,
+144,SIBAL,No,
+145,SIBAL,No,
+146,SIBAL,No,
+147,SIBAL,No,
